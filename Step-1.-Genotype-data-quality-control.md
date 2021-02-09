@@ -42,7 +42,7 @@ We will also check AES 256 encryption.
 Once your chromosomes have been imputed, you will receive an email from the Server with the password to unzip them. Now that your genotype density has been improved, we will perform a [post-imputation QC by Will Rayner](https://www.well.ox.ac.uk/~wrayner/tools/Post-Imputation.html), which produces a html page for visual inspection of results.
 
 
-From all the SNPs that had been imputed, we only want the ones that have been imputed with high accuracy. For this reason, we will filter the variants by Rsq or R2 parameter, which estimates the correlation between the imputed and the true genotypes. Finally, we will concatenate all the chromosomes in one VCF file and convert it to a [PLINK binary format file](https://zzz.bwh.harvard.edu/plink/binary.shtml) (.bed,.bim,.fam). 
+From all the SNPs that had been imputed, we only want the ones that have been imputed with high accuracy. For this reason, we will filter the variants by Rsq or R2 parameter, which estimates the correlation between the imputed and the true genotypes. Finally, we will concatenate all the chromosomes in one VCF file and extract the list of samples that pass all the filters on the genotype quality control. 
 
 
 
