@@ -1,13 +1,13 @@
 # Step 1. Genotype data quality control 
 
-## Step 1.1. Pre-imputation quality control
+## Step 1.1. Quality control of genotype data
 Before starting with the quality control, we must have our genotype data into a PLINK binary format file (.bim, .fam, .ped), if you don’t have it, have a look at this [link](http://zzz.bwh.harvard.edu/plink/data.shtml) for more information. 
 
 
 Now that we have the genotype in the correct binary format, we will start the pipeline by changing the rsIDs of the SNPs to ‘chr:position’ format and executing [Will Rayner’s script](https://www.well.ox.ac.uk/~wrayner/tools/). This Perl script checks strand, alleles, position, Ref/Alt assignments, and frequency differences, and as output, it produces a set of PLINK commands to update or remove SNPs based on the previous check described. Therefore, to execute the Perl script you need three inputs: the binary file, the frequency file, and the reference panel, which in this case is the Haplotype Reference Consortium panel ([v1.1 HRC.r1-1.GRCh37.wgs.mac5.sites.tab](http://www.haplotype-reference-consortium.org/site)).
 
 
-At this point, we have we removed and corrected the SNPs that didn’t fit with the reference panel. The next step is to add the sex of our samples into the .fam file. Finally, we will [merge](https://www.cog-genomics.org/plink/1.9/data#split_x) the sexual chromosomes of our genotype data, for additional filtering in PLINK.
+At this point, we have removed and corrected the SNPs that didn’t fit with the reference panel. The next step is to add the sex of our samples into the .fam file. Finally, we will [merge](https://www.cog-genomics.org/plink/1.9/data#split_x) the sexual chromosomes of our genotype data, for additional filtering in PLINK.
 
 ### Step 1.1.1. Filter SNPs
 Next, we will need to filter the SNPs by missing call rate, Hardy-Weinberg Equilibrium (HWE), and Minor Allele Frequency (MAF), but to do so, we will need to calculate the missing call rate and the frequencies for each SNP. Calculating the missing call rate with PLINK generates two files, one with the rates of the samples ([.smiss](https://www.cog-genomics.org/plink/2.0/formats#smiss)) and another one with the rates of the SNPs ([.vmiss](https://www.cog-genomics.org/plink/2.0/formats#vmiss)) - the one that we will use in this step. We remove the SNPs with a missing call rate > 5%, with HWE p-value smaller than 1x10-6, and a MAF < 1%.
@@ -38,12 +38,11 @@ To impute our genotype, we will use the [Michigan Imputation Server](https://imp
 -	Mode: Quality Control & Imputation
 We will also check AES 256 encryption. 
 
-## Step 1.3. Prepare VCF files for FastQTL mapping
+## Step 1.3. Post-imputation quality control
 Once your chromosomes have been imputed, you will receive an email from the Server with the password to unzip them. Now that your genotype density has been improved, we will perform a [post-imputation QC by Will Rayner](https://www.well.ox.ac.uk/~wrayner/tools/Post-Imputation.html), which produces a html page for visual inspection of results.
 
 
-From all the SNPs that had been imputed, we only want the ones that have been imputed with high accuracy. For this reason, we will filter the variants by Rsq or R2 parameter, which estimates the correlation between the imputed and the true genotypes. Finally, we will concatenate all the chromosomes in one VCF file
+From all the SNPs that had been imputed, we only want the ones that have been imputed with high accuracy. For this reason, we will filter the variants by Rsq or R2 parameter, which estimates the correlation between the imputed and the true genotypes. Finally, we will concatenate all the chromosomes in one VCF file and convert it to a [PLINK binary format file](https://zzz.bwh.harvard.edu/plink/binary.shtml) (.bed,.bim,.fam). 
 
-## Step 1.4. Prepare covariates file for FastQTL mapping
-As is indicated in the [FastQTL manual](http://fastqtl.sourceforge.net/pages/format_cov.html), we can include covariates in the analysis. For example, we considered including the sex of the samples, but you can add as many as you wish.
+
 
