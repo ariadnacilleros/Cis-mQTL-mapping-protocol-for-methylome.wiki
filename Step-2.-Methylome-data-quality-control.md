@@ -4,14 +4,13 @@
 Alexandra Binder’s R package to be defined, but the main steps are to identify sample swaps and outliers, perform background and batch effect correction and normalize the beta values.
 
 ## Step 2.2. Prepare BED file for FastQTL mapping
-Once the betas have been pre-processed, you will obtain a GenomicRatioSet object, which is a class holding M and/or Beta values together with associated genomic coordinates. First of all what we did was to standardize the name of the samples, following the same pattern as in genotype data, remove the duplicates and create a text file with the name of the samples to filter the genotype, and have the same samples in both datasets. \
+Once the betas have been pre-processed, you will obtain an ExpressionSet (ESet) object, which is a class holding M and/or Beta values together with associated genomic coordinates. Before starting filtering CpGs, you must fulfill these requirements: 
+* Have the same sample names between methylation and genotype. Important: on the genotype, we understand as sample names the IID, not the FID_IID!
+* Remove duplicates (in case of necessity).
+* Have the same samples between methylation and genotype.
+
+Once you know for sure that you have the same samples between both datasets and that, they have the same name, you can start filtering the cross-hybridizing and SNPs containing (EUR MAF < 5%) CpGs using [McCartney et al.2016](https://www.sciencedirect.com/science/article/pii/S221359601630071X), as well the ones located in sexual chromosomes. Once done this, we will only need to annotate the CpGs by using the information stored inside the annotation data frame from the ESet.\
 \
-The next step is to filter CpGs because FastQTL uses a beta approximation to adjust the nominal correlations between CpG methylation levels and the SNPs, but when we have genetic variants with low MAF or lowly variable CpGs, this beta approximation fails and the mapping stops. Therefore, we will need to discard both SNPs with low MAF and CpGs with lowly variable methylation levels. Therefore, we first filter out the CpGs with less variability (25%), the ones located in sexual chromosomes, and the CpGs probes described as polymorphic in the European population (MAF > 5%) and with a high cross-hybridizing potential (McCartney et al.2016). Afterwards, we will make a power calculation to decide where to establish the MAF cutoff for SNP filtering.  
+Finally, with bash commands give on the Readme, you will sort it, zip it and index it into a [BED UCSC file](http://fastqtl.sourceforge.net/pages/format_bed.html). An example is provided in this section of the Readme. 
 
-With the R script, you will obtain a text file with the chromosome, the start and the end position, and the beta of each CpG (rows) for each sample (columns). And finally, with bash commands you only need to sort it, zip it and index it into a [BED UCSC file](http://fastqtl.sourceforge.net/pages/format_bed.html). 
 
-## Step 2.3. Filter samples of genotype data
-For FastQTL mapping, we must have the same samples in the genotype and the methylome data. What we did was to obtain the list of samples from each dataset into a text file and filter the other dataset with it. This will be shown in steps 2.3. and 2.2.
-
-## Step 2.4. Calculate statistical power to filter genotype data
-With the final total of CpGs obtained in Step 2.2., we will plot the statistical power vs MAF, and select the minor allele frequency that allows us to reach 80% of the power to detect mQTLs. And once the SNPs have been filtered by the MAF selected, with bash commands you will only need to zip and index the [VCF file](http://fastqtl.sourceforge.net/pages/format_vcf.html), as it is the input format required by FastQTL.
