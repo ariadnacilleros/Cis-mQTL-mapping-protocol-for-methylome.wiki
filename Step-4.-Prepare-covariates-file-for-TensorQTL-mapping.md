@@ -1,3 +1,5 @@
+# Step 4. Prepare covariates file for TensorQTL mapping
+
 In this analysis, the covariates that we are going to use are the sex of the samples and the first five Principal Components of our genotype. Therefore, we will need to perform a Principal Component Analysis (PCA) of the final genotype set that we obtained on Step 3. Once we have the Principal Components computed by PLINK, you can use the commands from the RScript proposed on the Readme, to create the text file of the covariates for TensorQTL, but you will need to specify the file from where you take the sex of the samples. You can see an [example](https://github.com/ariadnacilleros/Cis-mQTL-mapping-protocol-for-methylome/blob/main/example_covariates_file.txt) of the final text file on the Readme. 
 
 
