@@ -26,7 +26,7 @@ As an extra step, we propose you to perform a Principal Component Analysis (PCA)
 ### Step 1.1.3. Prepare data for imputation 
 Once we have our samples and SNPs filtered, we will start preparing the data to the format required for imputation. Therefore, the next step is to convert your binary PLINK format files of the whole genome, into 22 VCF files, one per chromosome. Then, you need to sort them, change the VCF version (if it were the case), and compress and upload them into the Michigan Imputation Server. 
 
-## Step 1.2. Impute genotype
+## Step 1.2. Impute SNP genotypes in the Michigan Imputation Server
 To impute our genotype, we will use the [Michigan Imputation Server](https://imputationserver.sph.umich.edu/index.html#!) (Genotype Imputation Minimac4), for this you will need to register on the website, and the parameters that we use are: 
 -	Reference Panel: HRC r1. 2016 (GRCh37/hg19)
 -	Array Build: GRCh37/hg19
