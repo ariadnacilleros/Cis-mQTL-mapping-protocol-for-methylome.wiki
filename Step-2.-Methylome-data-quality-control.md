@@ -3,7 +3,7 @@
 ## Step 2.1. Beta values quality control 
 Alexandra Binder’s R package to be defined, but the main steps are to identify sample swaps and outliers, perform background and batch effect correction and normalize the beta values.
 
-## Step 2.2. Prepare BED file for FastQTL mapping
+## Step 2.2. Prepare BED file for TensorQTL mapping
 Once the betas have been pre-processed, you will obtain an ExpressionSet (ESet) object, which is a class holding M and/or Beta values together with associated genomic coordinates. Before starting filtering CpGs, you must fulfill these requirements: 
 * Make sure the same sample names are the same in methylation and genotype files. Important: in the genotype file, the sample name is the IID, not FID_IID!
 * Remove duplicates (in case it were necessary).
