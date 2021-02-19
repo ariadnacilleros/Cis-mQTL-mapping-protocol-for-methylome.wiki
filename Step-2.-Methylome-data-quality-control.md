@@ -1,6 +1,6 @@
 # Step 2. Methylome data quality control
 
-## Step 2.1. Betas quality control 
+## Step 2.1. Beta values quality control 
 Alexandra Binder’s R package to be defined, but the main steps are to identify sample swaps and outliers, perform background and batch effect correction and normalize the beta values.
 
 ## Step 2.2. Prepare BED file for FastQTL mapping
