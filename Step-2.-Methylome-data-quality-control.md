@@ -1,7 +1,7 @@
 # Step 2. Methylome data quality control
 
 ## Step 2.1. Beta values quality control 
-Alexandra Binder’s R package to be defined, but the main steps are to identify sample swaps and outliers, perform background and batch effect correction and normalize the beta values.
+The first step to be done with the methylation data is the Quality Control and preprocess, to do so, we will use the PACEanalysis R package by A.Binder. Before anything else, we will execute the `loadingSamples` function to load the IDAT files into an RGset with raw microarray intensity values. Next, with the function `ExploratoryDataAnalysis`, we will identify possible sample swaps and technical outliers. This function will return a list that includes a character vector with the samples to be removed, a matrix used to mask methylation values with a poor detection p-value, a character vector of CpGIDs to exclude, and the average log-odds from the SNP posterior probabilities from the outlier component. And finally, with `preprocessingofData` we will perform a sample pre-processing so that the data is ready for analysis. For more information regarding the outputs, inputs, and arguments of the functions, have a look at the reference manual of the PACEanalysis package. 
 
 ## Step 2.2. Prepare BED file for TensorQTL mapping
 Once the betas have been pre-processed, you will obtain an ExpressionSet (ESet) object, which is a class holding M and/or Beta values together with associated genomic coordinates. Before starting filtering CpGs, you must fulfill these requirements: 
