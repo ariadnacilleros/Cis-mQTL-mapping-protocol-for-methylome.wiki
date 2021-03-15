@@ -9,5 +9,5 @@ As i is indicated in the Readme, to complete the pipeline, you need to have the 
 
 On the following diagram, you can see the protocol that we will follow: 
 <p align="center">
-<img src="https://github.com/ariadnacilleros/Cis-mQTL-mapping-protocol-for-methylome/blob/main/protocol_diagram.png" width="500">
+<img src="https://github.com/ariadnacilleros/Cis-mQTL-mapping-protocol-for-methylome/blob/main/git_protocol_diagram.jpg" width="500">
 </p>
