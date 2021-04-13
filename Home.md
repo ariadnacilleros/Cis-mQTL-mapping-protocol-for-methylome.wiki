@@ -1,4 +1,4 @@
-**Welcome to the Cis-mQTL-mapping-protocol-for-methylome wiki!** \
+**Welcome to the Cis-mQTL mapping protocol for methylome wiki!** \
 In this GitHub repository, you will find the protocol elaborated by the Immunogenetics Research Lab (IRLab) from the University of the Basque Country (UPV/EHU), to map placental cis-mQTLs using the command-line program TensorQTL. All the commands and scripts used are available in the Readme but be careful, you will need to customize some of them, mainly the Rscripts executed from RStudio and not from the command line. Also, during the pipeline, we will be creating new directories for the outputs, but you should always work from outside of them! Have a look at the [diagram below](https://github.com/ariadnacilleros/Cis-mQTL-mapping-protocol-for-methylome/blob/main/dirct_diagram.PNG).
 
 <p align="center">
