@@ -19,7 +19,7 @@ Once the betas have been pre-processed, you will obtain a data.frame object whic
 * Make sure the same sample names are the same in methylation and genotype files. Important: in the genotype file, the sample name is the IID, not FID_IID!
 * Make sure the same samples are present in the methylation and genotype files.
 
-Once you know for sure that you have the same samples in both datasets and that they have the same name, you can start annotating the CpGs by chromosome, start and end, and filtering out those located on sexual chromosomes. In the last step, once we have obtained the text file in a BED format, you will calculate the variances of each CpG and the difference between the 90% and the 10% percentiles of their betas. \
+Once you know for sure that you have the same samples in both datasets and that they have the same name, you can start annotating the CpGs by chromosome, start and end, and filtering out those located on sexual chromosomes. Additionally, once we have obtained the text file in a BED format, you will calculate the variances of each CpG and the difference between the 90% and the 10% percentiles of their betas. \
 \
 Finally, using the bash commands provided in the Readme, you will sort it and zip it into a [BED UCSC file](http://fastqtl.sourceforge.net/pages/format_bed.html). An [example](https://github.com/ariadnacilleros/Cis-mQTL-mapping-protocol-for-methylome/blob/main/example_bed_file_format.txt) is provided in this section of the Readme. 
 
