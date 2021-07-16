@@ -8,7 +8,7 @@ The first step to be done with the methylation data is the Quality Control and p
 - `FilterZeroIntensities = TRUE` : Mask intensity values with less than 1.
 
 Next, with the `preprocessingofData()` function and the outputs returned by `ExploratoryDataAnalysis()`, we will discard the suggested probes and samples to be removed. On the one hand, the samples will be discarded based on evidence of sex mix-ups, a high proportion of failed probes for that sample, an indication of sample contamination (Meanlog2oddsContamination > -1), low global methylated or unmethylated intensities, and unintentional replicates. To detect possible replicates, you will have to check the dendrogram and the heatmap of the SNPs on the array. On the other hand, the probes to be filtered out are based on the percent of samples that
-failed for that probe. Furthermore, with `preprocessingofData()` function we will also normalize and correct beta values, apply ComBat to control the batch effect, and calculate the cellular composition of the samples using the placenta reference panel implemented in the planet R package (`compositeCellType = 'Placenta'`).  
+failed for that probe. Furthermore, with `preprocessingofData()` function, we will also normalize and correct beta values, apply ComBat to control the batch effect, and calculate the cellular composition of the samples using the placenta reference panel implemented in the planet R package (`compositeCellType = 'Placenta'`).  
 
 Finally, the `outlierprocess()` function will be ejecuted to reduce the influence of the outliers with winzorize values based on the 0.005 percentile (`pct = 0.005`) considering the percentiles estimated on the empirical beta-distribution (`quantilemethod = "EmpiricalBeta"`). 
 
