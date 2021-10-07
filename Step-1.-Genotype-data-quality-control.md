@@ -1,7 +1,7 @@
 # Step 1. Genotype data quality control 
 
 ## Step 1.1. Quality control of genotype data
-Before starting with the quality control, we must have our genotype data into a PLINK binary format file (.bim, .fam, .ped), if you don’t have it, have a look at this [link](http://zzz.bwh.harvard.edu/plink/data.shtml) for more information. 
+Before starting with the quality control, we must have your genotype data into a PLINK binary format file (.bim, .fam, .ped), if you don’t have it, have a look at this [link](http://zzz.bwh.harvard.edu/plink/data.shtml) for more information. 
 
 
 Now that we have the genotype in the correct binary format, we will start the pipeline by adding the sex of the samples to the [fam file](https://www.cog-genomics.org/plink/1.9/formats#fam). Once done this, we are going to calculate the frequency of the SNPs and execute [Will Rayner’s pre-imputation check script](https://www.well.ox.ac.uk/~wrayner/tools/). This Perl script checks strand, alleles, position, Ref/Alt assignments, and frequency differences, and as output, it produces a set of PLINK commands to update or remove SNPs based on the previous check described. Therefore, to execute the Perl script you need three inputs: the binary file (`-b`), the frequency file (`-f`), and the reference panel (`-r`), which in this case is the Haplotype Reference Consortium panel ([v1.1 HRC.r1-1.GRCh37.wgs.mac5.sites.tab](http://www.haplotype-reference-consortium.org/site)). At this point, we will have removed and corrected the SNPs that didn’t fit with the reference panel. Finally, we will change the rsIDs of the SNPs to ‘chr:position’ format. 
