@@ -1,5 +1,3 @@
-# Step 2. Methylome data quality control
-
 ## Step 2.1. Beta values quality control 
 The first step to be done with the methylation data is the Quality Control and preprocess, to do so, we will use the PACEanalysis R package by A.Binder. Before anything else, we will execute the `loadingSamples()` function to load the IDAT files into an RGset with raw microarray intensity values. Next, with the function `ExploratoryDataAnalysis()`, we will identify possible samples swaps and technical outliers. For this step, we will set: 
 - `DetectionPvalMethod = 'SeSAMe'` : SeSAMe R package to calculate detection p-values. 
