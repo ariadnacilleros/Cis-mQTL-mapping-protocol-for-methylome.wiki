@@ -1,5 +1,3 @@
-# Step 1. Genotype data quality control 
-
 ## Step 1.1. Quality control of genotype data
 Before starting with the quality control, we must have your genotype data into a PLINK binary format file (.bim, .fam, .ped), if you don’t have it, have a look at this [link](http://zzz.bwh.harvard.edu/plink/data.shtml) for more information. 
 
