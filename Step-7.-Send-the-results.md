@@ -2,7 +2,9 @@ Once TensorQTL had finished, you will have to send us the mapping results, the i
 
 
 ## Step 7.1. Send the results from the RNT analysis 
+In this case, the only files that you will have to send us are the parquet files from TensorQTL: cis_tensorQTL_maf05_hwe05_NOMINAL_(cohort)_(ddmmaaaa)_RNT.cis_qtl_pairs.chr{1:22}.parquet. 
 
 
 
-Thank you for your effort!
+
+**Thank you for your effort!**
